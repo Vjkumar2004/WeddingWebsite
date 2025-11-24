@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Memories — Hero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepred: {
+              500: '#8B0A1A',
+              600: '#7A0817',
+              700: '#650513',
+            },
+            gold: {
+              300: '#F4D78A',
+              400: '#E7C366',
+              500: '#CFA43E',
+            },
+            roseveil: '#FFF6F7',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 10px 30px rgba(123, 10, 26, 0.18)',
+            soft: '0 6px 20px rgba(0,0,0,0.06)'
+          },
+          keyframes: {
+            petalFloat: {
+              '0%': { transform: 'translate3d(var(--sx,0), -10%, 0) rotate(0deg)', opacity: '0' },
+              '10%': { opacity: '0.9' },
+              '50%': { transform: 'translate3d(calc(var(--sx,0) + 8px), 55%, 0) rotate(180deg)', opacity: '0.9' },
+              '100%': { transform: 'translate3d(calc(var(--sx,0) - 8px), 110%, 0) rotate(360deg)', opacity: '0' },
+            },
+            sparkle: {
+              '0%, 100%': { transform: 'scale(0.6)', opacity: '0.2' },
+              '50%': { transform: 'scale(1)', opacity: '0.8' }
+            },
+            drift: {
+              '0%': { transform: 'translateX(0)' },
+              '50%': { transform: 'translateX(10px)' },
+              '100%': { transform: 'translateX(0)' }
+            },
+            introFadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            introFadeOut: {
+              '0%': { opacity: '1' },
+              '100%': { opacity: '0' }
+            },
+            centerGlow: {
+              '0%': { transform: 'scale(0.85)', opacity: '0' },
+              '50%': { opacity: '0.9' },
+              '100%': { transform: 'scale(1.2)', opacity: '0.0' }
+            },
+            redBloom: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '0.35' }
+            },
+            waveReveal: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            bokeh: {
+              '0%': { transform: 'translate3d(0,0,0) scale(0.9)' },
+              '50%': { transform: 'translate3d(8px, -6px, 0) scale(1)' },
+              '100%': { transform: 'translate3d(0,0,0) scale(0.9)' }
+            },
+            dashFlow: {
+              '0%': { strokeDashoffset: '1200' },
+              '100%': { strokeDashoffset: '0' }
+            }
+          },
+          animation: {
+            petal: 'petalFloat var(--dur, 12s) linear infinite',
+            sparkle: 'sparkle 2.6s ease-in-out infinite',
+            drift: 'drift 12s ease-in-out infinite',
+            introIn: 'introFadeIn 800ms ease-out forwards',
+            introOut: 'introFadeOut 900ms ease-in forwards',
+            glow: 'centerGlow 2.2s ease-out forwards',
+            bloom: 'redBloom 2.8s ease-out forwards',
+            wave: 'waveReveal 1200ms ease-out forwards',
+            bokeh: 'bokeh 8s ease-in-out infinite',
+            dash: 'dashFlow 2.8s ease-out forwards'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Extra visual refinements using utility-friendly CSS variables */
+    .glass { backdrop-filter: saturate(120%) blur(18px); }
+    .mask-wave-top {
+      -webkit-mask: radial-gradient(120% 60% at 50% 120%, transparent 58%, black 60%);
+              mask: radial-gradient(120% 60% at 50% 120%, transparent 58%, black 60%);
+    }
+    .mask-wave-bottom {
+      -webkit-mask: radial-gradient(120% 60% at 50% -20%, transparent 58%, black 60%);
+              mask: radial-gradient(120% 60% at 50% -20%, transparent 58%, black 60%);
+    }
+    /* Minimal intro animations (not dependent on Tailwind config) */
+    @keyframes waveInLeft { 0%{opacity:.0;transform:translateX(-40%) rotate(-1deg)} 60%{opacity:1} 100%{opacity:1;transform:translateX(0) rotate(0)} }
+    @keyframes waveInRight{ 0%{opacity:.0;transform:translateX(40%) rotate(1deg)} 60%{opacity:1} 100%{opacity:1;transform:translateX(0) rotate(0)} }
+    @keyframes fadeIn     { from{opacity:0} to{opacity:1} }
+    @keyframes fadeOut    { from{opacity:1} to{opacity:0} }
+    /* stroke dash draw */
+    @keyframes drawDash   { from{stroke-dashoffset:1000} to{stroke-dashoffset:0} }
+    .wave-left  { animation: waveInLeft 3000ms cubic-bezier(.22,.61,.36,1) forwards, fadeOut 600ms linear 3000ms forwards; }
+    .wave-right { animation: waveInRight 3000ms cubic-bezier(.22,.61,.36,1) forwards, fadeOut 600ms linear 3000ms forwards; }
+    .heart-stroke { stroke-dasharray:1000; stroke-dashoffset:1000; animation: fadeIn 300ms ease-out 3000ms forwards, drawDash 3600ms ease-in-out 3000ms forwards; }
+    .heart-glow { animation: fadeIn 800ms ease-out 3800ms forwards; }
+    /* Hero gentle fades and floating */
+    @keyframes fadeUp { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+    @keyframes floatSlow { 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0)} }
+    .anim-fadeUp { animation: fadeUp 900ms ease-out both; }
+    .anim-fadeUp-delay { animation: fadeUp 1000ms ease-out 150ms both; }
+    .anim-fadeUp-more { animation: fadeUp 1000ms ease-out 250ms both; }
+    .anim-floatSlow { animation: floatSlow 8s ease-in-out infinite; }
+    /* Fade-in utilities */
+    .anim-fadeIn { animation: fadeIn 900ms ease-out both; }
+    .anim-fadeIn-slow { animation: fadeIn 1200ms ease-out both; }
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fadeUp, .anim-fadeUp-delay, .anim-fadeUp-more,
+      .anim-fadeIn, .anim-fadeIn-slow { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased text-deepred-700 bg-white">
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black/5">
+    <!-- Slightly blurred background image layer -->
+    <div class="absolute inset-0 anim-fadeIn-slow" style="background-image:url('Bg.jpg'); background-size:cover; background-position:center; filter: blur(6px); transform: scale(1.05);"></div>
+    <!-- Subtle vignette for readability without blurring the image -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_50%,rgba(0,0,0,0.18),transparent_60%)] anim-fadeIn-slow [animation-delay:150ms]"></div>
+    <!-- Content -->
+    <div class="relative z-10 container mx-auto px-4 sm:px-6">
+      <div class="relative mx-auto max-w-5xl text-center">
+        <!-- Soft white glow directly behind text for clarity -->
+        <div class="pointer-events-none absolute inset-0 flex justify-center anim-fadeIn-slow [animation-delay:350ms]" aria-hidden="true">
+          <div class="mt-4 h-80 w-80 rounded-full blur-3xl opacity-70"
+               style="background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.55), rgba(255,255,255,0.22) 50%, transparent 70%);"></div>
+        </div>
+        <h1 class="mt-6 text-3xl sm:text-5xl md:text-6xl tracking-[0.08em] font-serif font-bold leading-tight text-white [text-shadow:0_6px_32px_rgba(0,0,0,0.48)] anim-fadeUp">
+          RAJAVALI & MUTHUKUMAR
+        </h1>
+        <p class="mt-3 text-[11px] sm:text-sm tracking-[0.32em] text-white/90 uppercase [text-shadow:0_5px_30px_rgba(0,0,0,0.46)] anim-fadeUp-delay">
+          FEBRUARY 20, 2026 • 5:00 PM
+        </p>
+        <p class="mt-3 text-base sm:text-lg text-white/90 font-serif italic [text-shadow:0_5px_30px_rgba(0,0,0,0.46)] anim-fadeUp-more">
+          Rasi Mahal, Sivakasi
+        </p>
+      </div>
+    </div>
+    
+  </section>
+</body>
+</html>
